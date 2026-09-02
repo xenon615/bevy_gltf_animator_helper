@@ -1,6 +1,6 @@
 use std::time::Duration;
 use bevy::{
-    core_pipeline::tonemapping::Tonemapping, 
+    core_pipeline::tonemapping::Tonemapping,
     prelude::*,
     time::common_conditions::on_timer
 };
@@ -22,7 +22,7 @@ fn main() {
     .add_systems(Startup, startup)
     .add_systems(Update, switch_animation.run_if(on_timer(Duration::from_secs(5))))
     .run();
-    
+
 }
 
 // in this version of the plugin we need to know the number of animations in the model
@@ -62,14 +62,14 @@ fn startup(
         MeshMaterial3d(materials.add(Color::BLACK)),
     ));
 
-    // path to your models 
+    // path to your models
     // in your case it will most likely be a path relative to the "assets" folder
 
     let m1_path = "m1.glb";
     let m2_path = "m2.glb";
     let m3_path = "m3.glb";
 
-    // created two animation sets , m1, m2 and m3 are animation keys
+    // created three animation sets , m1, m2 and m3 are animation keys
     all_animations.add("m1", m1_path, ANIMATION_COUNT_M1, &mut graphs, &assets);
     all_animations.add("m2", m2_path, ANIMATION_COUNT_M2, &mut graphs, &assets);
     all_animations.add("m3", m3_path, ANIMATION_COUNT_M3, &mut graphs, &assets);
