@@ -15,43 +15,21 @@ opt-level = 3
 
 [profile.release]
 codegen-units = 1
-# opt-level = 'z' # wasm less size 
-
-# [dev-dependencies.bevy]
-# version = "0.18.0"
-# # default-features = true
-# default-features = false
-# features = [
-#     "bevy_core_pipeline",	
-#     "bevy_gltf",	
-#     "bevy_pbr",	
-#     "bevy_render",	
-#     "bevy_window",
-#     "bevy_winit",
-#     "multi_threaded",
-#     "dynamic_linking", 
-#     "std", 
-#     "async_executor",
-#     "reflect_auto_register"
-
-# ]
+# opt-level = 'z' # wasm less size
 
 [dev-dependencies.bevy]
-version = "0.18.0"
+version = "0.20.1"
 default-features = false
 features = ["dev", "3d"]
 
 
 
 [dependencies.bevy]
-version = "0.18.0"
+version = "0.20"
 default-features = false
 features = [
     "gltf_animation",
 ]
 
 [[example]]
-name = "basic" 
-
-
-
+name = "basic"

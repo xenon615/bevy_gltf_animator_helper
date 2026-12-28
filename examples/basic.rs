@@ -79,19 +79,19 @@ fn startup(
     let sh_m3 = assets.load(GltfAssetLabel::Scene(0).from_asset(m3_path));
 
     cmd.spawn((
-        SceneRoot(sh_m1.clone()),
+        WorldAssetRoot(sh_m1.clone()),
         AniData::new("m1", 0),  // Parameters: "m1"  - animation key to link with the animation set defined above, initial animation index
         Transform::from_xyz(0., 0., 0.)
     ));
 
     cmd.spawn((
-        SceneRoot(sh_m2.clone()),
+        WorldAssetRoot(sh_m2.clone()),
         AniData::new("m2", 1), // look "m1" above
         Transform::from_xyz(-2., 0., 0.)
     ));
 
     cmd.spawn((
-        SceneRoot(sh_m3.clone()),
+        WorldAssetRoot(sh_m3.clone()),
         AniData::new("m3", 0), // look "m1" above
         Transform::from_xyz(2., 0., 0.).with_scale(Vec3::splat(0.25))
     ));

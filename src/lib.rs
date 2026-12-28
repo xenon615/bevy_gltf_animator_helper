@@ -1,6 +1,6 @@
 use bevy:: {
     prelude::*,
-    scene::SceneInstanceReady,
+    world_serialization::WorldInstanceReady,
     platform::collections::HashMap,
     gltf::GltfAssetLabel,
 };
@@ -11,7 +11,7 @@ use std::time::Duration;
 #[derive(Component)]
 pub struct AniData {
     pub animation_index: usize,
-    /// current animation index 
+    /// current animation index
     pub player_entity: Entity,
     /// entity of AnimatiionPlayer component (for convenience)
     pub animation_key: &'static str
@@ -49,7 +49,7 @@ impl AllAnimations {
         }
         let mut graph = AnimationGraph::new();
         self.0.insert(
-            key, 
+            key,
             AnimationSet {
                 animations: graph
                     .add_clips((0..count).map(|i| {assets.load(GltfAssetLabel::Animation(i).from_asset(
@@ -78,12 +78,12 @@ impl Plugin for AnimatorHelperPlugin {
 // ---
 
 fn setup(
-    tr: On<SceneInstanceReady>,
+    tr: On<WorldInstanceReady>,
     mut cmd: Commands,
     all_animations: Res<AllAnimations>,
     mut akq: Query<&mut AniData>,
     mut player_q: Query<&mut AnimationPlayer>,
-    children: Query<&Children> 
+    children: Query<&Children>
 ) {
     let parent_e = tr.event_target();
 
@@ -112,7 +112,7 @@ fn setup(
             ani_data.animation_index = initial_animation;
             break;
         }
-    }    
+    }
 }
 
 // ---
@@ -131,7 +131,7 @@ pub fn switch(
                 ani_set.animations[adata.animation_index],
                 Duration::from_millis(250),
             )
-            .repeat();            
+            .repeat();
         }
     }
 }
